@@ -24,6 +24,18 @@ results and every number can be traced to tested Python code.
 └──────────────────────────────────────────────────────────────────┴───┘
 ```
 
+## Frontend data flow
+
+- `state/connection.ts` holds the data-source mode (`probing → live`, or `waking → demo`),
+  and `useConnectionMonitor` keeps it current. Real data always wins: in demo mode the API
+  is polled every 30 s, and the app switches back when it answers.
+- Every query key includes the mode, so real and synthetic responses never share a cache
+  entry, and switching modes clears the cache.
+- Labelling uses both the connection mode and each response's `meta.synthetic`, so even a
+  server misconfigured into synthetic mode is shown as synthetic.
+- The synthetic demo files are verbatim responses from the backend's synthetic mode
+  (`backend/scripts/export_demo.py`). CI fails if they drift.
+
 ## Key design decisions
 
 Each significant decision has an Architecture Decision Record (ADR) in [`docs/adr`](adr):
