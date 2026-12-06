@@ -36,7 +36,7 @@ jobs:
         run: uv run pytest -m realdata -v --junitxml=realdata-report.xml
       - name: Upload report
         if: always()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: realdata-report
           path: backend/realdata-report.xml
