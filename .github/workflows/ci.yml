@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (lint · types · tests)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v8.3.2
+        with:
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - name: Install dependencies
+        run: uv sync --frozen
+      - name: Format check
+        run: uv run ruff format --check .
+      - name: Lint
+        run: uv run ruff check --output-format=github .
+      - name: Type check
+        run: uv run mypy src tests
+      - name: Tests (offline, synthetic fixtures)
+        run: uv run pytest --cov --cov-report=term --cov-report=xml
+      - name: OpenAPI schema is up to date
+        run: |
+          uv run python scripts/export_openapi.py ../docs/openapi.json
+          git diff --exit-code -- ../docs/openapi.json
+
+  docker:
+    name: Docker image builds
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        run: docker build -t pitwall-api:ci backend
+      - name: Smoke test (synthetic mode)
+        run: |
+          docker run -d --name api -p 8000:8000 -e PITWALL_DATA_MODE=synthetic pitwall-api:ci
+          for i in $(seq 1 30); do curl -fs localhost:8000/api/v1/health && break; sleep 1; done
+          curl -fs localhost:8000/api/v1/seasons | grep -q '"synthetic":true'
+          docker rm -f api

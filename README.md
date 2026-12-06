@@ -4,6 +4,7 @@
 
 **Explore real Formula 1 session data: compare drivers, overlay telemetry and see where time is gained or lost.**
 
+[![CI](https://github.com/ShanMohr/pitwall/actions/workflows/ci.yml/badge.svg)](https://github.com/ShanMohr/pitwall/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Status: pre-release](https://img.shields.io/badge/status-pre--release-orange)
 
@@ -36,6 +37,34 @@ People with their own F1TV account can run PITWALL locally in **F1TV mode** to a
 
 When no backend is reachable, the web app falls back to a **clearly labelled synthetic
 demo dataset**, which is never presented as real data.
+
+## Quick start (API)
+
+Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/).
+
+```bash
+cd backend
+uv sync
+uv run uvicorn pitwall.main:create_app --factory --reload       # genuine data (internet needed)
+# or, fully offline with labelled synthetic data:
+PITWALL_DATA_MODE=synthetic uv run uvicorn pitwall.main:create_app --factory --reload
+```
+
+Open <http://localhost:8000/docs> for the interactive API reference. With Docker, run
+`docker compose up --build` instead.
+
+## Documentation
+
+| | |
+|---|---|
+| [Architecture](docs/ARCHITECTURE.md) | System design, caching, error model, testing |
+| [Data sources & limitations](docs/DATA.md) | Coverage, units, what the data can and cannot show |
+| [API reference](docs/API.md) | Endpoints and response envelope |
+| [Decision records](docs/adr) | Why key technical choices were made |
+| [Roadmap](docs/ROADMAP.md) | Milestones and planned features |
+| [Verification log](docs/VERIFICATION.md) | Real-data checks and their results |
+| [Maintainer's guide](docs/MAINTAINING.md) | Git workflow, reviews, releases |
+| [Contributing](CONTRIBUTING.md) | How to help |
 
 ## Disclaimer
 

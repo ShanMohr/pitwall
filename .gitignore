@@ -21,7 +21,7 @@ test-results/
 # Data caches (FastF1/OpenF1 downloads are never committed)
 .cache/
 *.ff1pkl
-cache/
+/backend/cache/
 
 # Environment and secrets
 .env
@@ -34,3 +34,4 @@ Thumbs.db
 .idea/
 .vscode/*
 !.vscode/extensions.json
+.hypothesis/

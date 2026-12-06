@@ -1,0 +1,60 @@
+[project]
+name = "pitwall"
+version = "0.1.0"
+description = "PITWALL — F1 Telemetry Lab API: historical Formula 1 session and telemetry analysis built on FastF1."
+license = "MIT"
+authors = [{ name = "Shannon Mohr" }]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.165.2",
+    "fastf1>=3.10.0",
+    "pydantic-settings>=2.16.4",
+    "uvicorn[standard]>=0.55.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.0",
+    "hypothesis>=6.170.29",
+    "mypy>=2.4.1",
+    "pandas-stubs>=3.1.2.261202",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "N", "PT", "C4"]
+ignore = ["N818"]  # domain errors read better without an "Error" suffix (NotFound, UpstreamRateLimited)
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+plugins = ["pydantic.mypy"]
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = ["fastf1", "fastf1.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = ["realdata: requires network access to genuine F1 data sources"]
+filterwarnings = ["error::DeprecationWarning:pitwall.*"]
+
+[tool.coverage.run]
+source = ["pitwall"]
+omit = ["*/fastf1_provider.py"]
+
+[tool.coverage.report]
+show_missing = true

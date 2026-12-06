@@ -1,0 +1,963 @@
+{
+  "components": {
+    "schemas": {
+      "DataSource": {
+        "enum": [
+          "open",
+          "f1tv",
+          "synthetic"
+        ],
+        "title": "DataSource",
+        "type": "string"
+      },
+      "DriverResult": {
+        "properties": {
+          "abbreviation": {
+            "title": "Abbreviation",
+            "type": "string"
+          },
+          "best_lap_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Practice: best lap time. Null otherwise.",
+            "title": "Best Lap Ms"
+          },
+          "classified_position": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Classified Position"
+          },
+          "country_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Country Code"
+          },
+          "driver_number": {
+            "title": "Driver Number",
+            "type": "string"
+          },
+          "full_name": {
+            "title": "Full Name",
+            "type": "string"
+          },
+          "grid_position": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grid Position"
+          },
+          "laps": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Laps"
+          },
+          "points": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Points"
+          },
+          "position": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Position"
+          },
+          "q1_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Q1 Ms"
+          },
+          "q2_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Q2 Ms"
+          },
+          "q3_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Q3 Ms"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "team_color": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Hex colour without '#', as published; null if absent.",
+            "title": "Team Color"
+          },
+          "team_name": {
+            "title": "Team Name",
+            "type": "string"
+          },
+          "time_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Race/sprint: winner's total time, gap to winner for others. Null otherwise.",
+            "title": "Time Ms"
+          }
+        },
+        "required": [
+          "driver_number",
+          "abbreviation",
+          "full_name",
+          "team_name",
+          "team_color",
+          "country_code",
+          "position",
+          "classified_position",
+          "grid_position",
+          "status",
+          "points",
+          "laps",
+          "q1_ms",
+          "q2_ms",
+          "q3_ms",
+          "time_ms",
+          "best_lap_ms"
+        ],
+        "title": "DriverResult",
+        "type": "object"
+      },
+      "Envelope_EventSummary_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/EventSummary"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "Envelope[EventSummary]",
+        "type": "object"
+      },
+      "Envelope_SessionResults_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/SessionResults"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "Envelope[SessionResults]",
+        "type": "object"
+      },
+      "Envelope_list_EventSummary__": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/EventSummary"
+            },
+            "title": "Data",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "Envelope[list[EventSummary]]",
+        "type": "object"
+      },
+      "Envelope_list_Season__": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/Season"
+            },
+            "title": "Data",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "Envelope[list[Season]]",
+        "type": "object"
+      },
+      "ErrorBody": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorBody",
+        "type": "object"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorBody"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse",
+        "type": "object"
+      },
+      "EventSummary": {
+        "properties": {
+          "country": {
+            "title": "Country",
+            "type": "string"
+          },
+          "date_utc": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date Utc"
+          },
+          "event_format": {
+            "title": "Event Format",
+            "type": "string"
+          },
+          "location": {
+            "title": "Location",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "official_name": {
+            "title": "Official Name",
+            "type": "string"
+          },
+          "round": {
+            "title": "Round",
+            "type": "integer"
+          },
+          "sessions": {
+            "items": {
+              "$ref": "#/components/schemas/SessionSummary"
+            },
+            "title": "Sessions",
+            "type": "array"
+          },
+          "telemetry_available": {
+            "title": "Telemetry Available",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "round",
+          "name",
+          "official_name",
+          "country",
+          "location",
+          "event_format",
+          "date_utc",
+          "telemetry_available",
+          "sessions"
+        ],
+        "title": "EventSummary",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "Health": {
+        "properties": {
+          "data_mode": {
+            "$ref": "#/components/schemas/DataSource"
+          },
+          "fastf1_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fastf1 Version"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "version",
+          "data_mode",
+          "fastf1_version"
+        ],
+        "title": "Health",
+        "type": "object"
+      },
+      "Meta": {
+        "description": "Provenance attached to every response so the UI can label data honestly.",
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "fastf1_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fastf1 Version"
+          },
+          "generated_at": {
+            "format": "date-time",
+            "title": "Generated At",
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/DataSource"
+          },
+          "synthetic": {
+            "description": "True when the payload is synthetic and not real F1 data.",
+            "title": "Synthetic",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "source",
+          "synthetic",
+          "generated_at",
+          "attribution"
+        ],
+        "title": "Meta",
+        "type": "object"
+      },
+      "Season": {
+        "properties": {
+          "telemetry_available": {
+            "description": "Car telemetry and position data can be served for this season.",
+            "title": "Telemetry Available",
+            "type": "boolean"
+          },
+          "year": {
+            "title": "Year",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "year",
+          "telemetry_available"
+        ],
+        "title": "Season",
+        "type": "object"
+      },
+      "SessionKind": {
+        "enum": [
+          "practice",
+          "qualifying",
+          "sprint_qualifying",
+          "sprint",
+          "race",
+          "unknown"
+        ],
+        "title": "SessionKind",
+        "type": "string"
+      },
+      "SessionResults": {
+        "properties": {
+          "data_provider": {
+            "description": "Upstream source(s) of this classification.",
+            "title": "Data Provider",
+            "type": "string"
+          },
+          "event_name": {
+            "title": "Event Name",
+            "type": "string"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/DriverResult"
+            },
+            "title": "Results",
+            "type": "array"
+          },
+          "round": {
+            "title": "Round",
+            "type": "integer"
+          },
+          "session": {
+            "$ref": "#/components/schemas/SessionSummary"
+          },
+          "year": {
+            "title": "Year",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "year",
+          "round",
+          "event_name",
+          "session",
+          "data_provider",
+          "results"
+        ],
+        "title": "SessionResults",
+        "type": "object"
+      },
+      "SessionSummary": {
+        "properties": {
+          "has_started": {
+            "title": "Has Started",
+            "type": "boolean"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/SessionKind"
+          },
+          "name": {
+            "description": "Session name exactly as published in the schedule.",
+            "title": "Name",
+            "type": "string"
+          },
+          "number": {
+            "description": "Position of the session within the event (1-5).",
+            "maximum": 5.0,
+            "minimum": 1.0,
+            "title": "Number",
+            "type": "integer"
+          },
+          "start_utc": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Utc"
+          }
+        },
+        "required": [
+          "number",
+          "name",
+          "kind",
+          "start_utc",
+          "has_started"
+        ],
+        "title": "SessionSummary",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "\nHistorical Formula 1 session data for the PITWALL telemetry lab.\n\n* Durations are integer **milliseconds**; timestamps are **UTC**.\n* Every response carries `meta.source` and `meta.synthetic` so clients can label data honestly.\n* Not a live-timing service.\n\nPITWALL is an independent, unofficial project and is not affiliated with Formula 1,\nthe FIA or any racing team.\n",
+    "license": {
+      "identifier": "MIT",
+      "name": "MIT"
+    },
+    "title": "PITWALL API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "operationId": "health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health",
+        "tags": [
+          "meta"
+        ]
+      }
+    },
+    "/api/v1/seasons": {
+      "get": {
+        "operationId": "list_seasons_api_v1_seasons_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_list_Season__"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Seasons",
+        "tags": [
+          "sessions"
+        ]
+      }
+    },
+    "/api/v1/seasons/{year}/events": {
+      "get": {
+        "operationId": "list_events_api_v1_seasons__year__events_get",
+        "parameters": [
+          {
+            "description": "Championship season",
+            "in": "path",
+            "name": "year",
+            "required": true,
+            "schema": {
+              "description": "Championship season",
+              "maximum": 2100,
+              "minimum": 1950,
+              "title": "Year",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_list_EventSummary__"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Season, event, session or data not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Session has not taken place yet"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Upstream data service unavailable"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Upstream rate limit reached"
+          }
+        },
+        "summary": "List Events",
+        "tags": [
+          "sessions"
+        ]
+      }
+    },
+    "/api/v1/seasons/{year}/events/{round}": {
+      "get": {
+        "operationId": "get_event_api_v1_seasons__year__events__round__get",
+        "parameters": [
+          {
+            "description": "Championship season",
+            "in": "path",
+            "name": "year",
+            "required": true,
+            "schema": {
+              "description": "Championship season",
+              "maximum": 2100,
+              "minimum": 1950,
+              "title": "Year",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Round number within the season",
+            "in": "path",
+            "name": "round",
+            "required": true,
+            "schema": {
+              "description": "Round number within the season",
+              "maximum": 30,
+              "minimum": 1,
+              "title": "Round",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_EventSummary_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Season, event, session or data not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Session has not taken place yet"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Upstream data service unavailable"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Upstream rate limit reached"
+          }
+        },
+        "summary": "Get Event",
+        "tags": [
+          "sessions"
+        ]
+      }
+    },
+    "/api/v1/seasons/{year}/events/{round}/sessions/{session}/results": {
+      "get": {
+        "operationId": "get_session_results_api_v1_seasons__year__events__round__sessions__session__results_get",
+        "parameters": [
+          {
+            "description": "Championship season",
+            "in": "path",
+            "name": "year",
+            "required": true,
+            "schema": {
+              "description": "Championship season",
+              "maximum": 2100,
+              "minimum": 1950,
+              "title": "Year",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Round number within the season",
+            "in": "path",
+            "name": "round",
+            "required": true,
+            "schema": {
+              "description": "Round number within the season",
+              "maximum": 30,
+              "minimum": 1,
+              "title": "Round",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Session position within the event",
+            "in": "path",
+            "name": "session",
+            "required": true,
+            "schema": {
+              "description": "Session position within the event",
+              "maximum": 5,
+              "minimum": 1,
+              "title": "Session",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_SessionResults_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Season, event, session or data not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Session has not taken place yet"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Upstream data service unavailable"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Upstream rate limit reached"
+          }
+        },
+        "summary": "Get Session Results",
+        "tags": [
+          "sessions"
+        ]
+      }
+    }
+  }
+}

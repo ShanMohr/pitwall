@@ -1,0 +1,13 @@
+# Local development stack. `docker compose up --build`, then open http://localhost:8000/docs
+services:
+  api:
+    build: ./backend
+    ports: ["8000:8000"]
+    environment:
+      PITWALL_DATA_MODE: ${PITWALL_DATA_MODE:-open}
+      PITWALL_CORS_ORIGINS: http://localhost:5173
+      PITWALL_CACHE_DIR: /data/cache
+    volumes:
+      - pitwall-cache:/data/cache   # keeps downloaded data between restarts
+volumes:
+  pitwall-cache:
