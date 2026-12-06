@@ -1,0 +1,20 @@
+name: Feature request
+description: Suggest an idea or improvement.
+labels: ["enhancement", "triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to analyse or do?
+      description: Describe the question you want answered, not only the UI you imagine.
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Which data would this need?
+      description: For example, car telemetry, positions, lap times or tyre stints. It's fine to say "not sure".
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

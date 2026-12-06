@@ -1,0 +1,27 @@
+name: Data accuracy
+description: A value disagrees with an official classification or source.
+labels: ["data-accuracy", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: Accuracy problems are treated as bugs. Thank you for checking!
+  - type: input
+    id: session
+    attributes:
+      label: Season, event and session
+      placeholder: "2023 · Monaco Grand Prix · Race"
+    validations:
+      required: true
+  - type: textarea
+    id: shown
+    attributes:
+      label: What PITWALL shows
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and the source
+      description: Link to the official classification or another reference if possible.
+    validations:
+      required: true
