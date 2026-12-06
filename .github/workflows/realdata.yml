@@ -1,0 +1,42 @@
+name: Real-data integration
+
+# Verifies genuine data retrieval from FastF1 (schedule), Jolpica-F1 and OpenF1.
+# Manual only: it never runs on pull requests, so community data services are not hit
+# by routine CI. Downloaded data is cached between runs to avoid repeat requests.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  realdata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      PITWALL_REALDATA: "1"
+      PITWALL_CACHE_DIR: ${{ github.workspace }}/.cache/pitwall
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v8.3.2
+        with:
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - run: uv sync --frozen
+      - name: Restore data cache
+        uses: actions/cache@v5
+        with:
+          path: .cache/pitwall
+          key: realdata-${{ hashFiles('backend/tests/integration/**') }}
+          restore-keys: realdata-
+      - name: Run real-data tests
+        run: uv run pytest -m realdata -v --junitxml=realdata-report.xml
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: realdata-report
+          path: backend/realdata-report.xml
