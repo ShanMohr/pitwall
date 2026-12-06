@@ -1,0 +1,15 @@
+{
+ "data": [
+  {
+   "telemetry_available": true,
+   "year": 2099
+  }
+ ],
+ "meta": {
+  "attribution": "SYNTHETIC DATA \u2014 generated for demonstration and testing; not real F1 data.",
+  "fastf1_version": null,
+  "generated_at": "2100-01-01T00:00:00Z",
+  "source": "synthetic",
+  "synthetic": true
+ }
+}

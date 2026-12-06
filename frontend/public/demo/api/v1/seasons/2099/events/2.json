@@ -1,0 +1,56 @@
+{
+ "data": {
+  "country": "Synthetica",
+  "date_utc": "2099-03-22T10:30:00Z",
+  "event_format": "sprint_qualifying",
+  "location": "Demo Circuit South",
+  "name": "Synthetic Grand Prix Beta",
+  "official_name": "SYNTHETIC GRAND PRIX BETA (SYNTHETIC)",
+  "round": 2,
+  "sessions": [
+   {
+    "has_started": true,
+    "kind": "practice",
+    "name": "Practice 1",
+    "number": 1,
+    "start_utc": "2099-03-20T10:30:00Z"
+   },
+   {
+    "has_started": true,
+    "kind": "sprint_qualifying",
+    "name": "Sprint Qualifying",
+    "number": 2,
+    "start_utc": "2099-03-20T14:30:00Z"
+   },
+   {
+    "has_started": true,
+    "kind": "sprint",
+    "name": "Sprint",
+    "number": 3,
+    "start_utc": "2099-03-21T10:30:00Z"
+   },
+   {
+    "has_started": true,
+    "kind": "qualifying",
+    "name": "Qualifying",
+    "number": 4,
+    "start_utc": "2099-03-21T14:30:00Z"
+   },
+   {
+    "has_started": true,
+    "kind": "race",
+    "name": "Race",
+    "number": 5,
+    "start_utc": "2099-03-22T10:30:00Z"
+   }
+  ],
+  "telemetry_available": true
+ },
+ "meta": {
+  "attribution": "SYNTHETIC DATA \u2014 generated for demonstration and testing; not real F1 data.",
+  "fastf1_version": null,
+  "generated_at": "2100-01-01T00:00:00Z",
+  "source": "synthetic",
+  "synthetic": true
+ }
+}

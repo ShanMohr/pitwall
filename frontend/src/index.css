@@ -1,0 +1,78 @@
+@import 'tailwindcss';
+@import '@fontsource/barlow-semi-condensed/400.css';
+@import '@fontsource/barlow-semi-condensed/500.css';
+@import '@fontsource/barlow-semi-condensed/600.css';
+@import '@fontsource/barlow-semi-condensed/700.css';
+@import '@fontsource/martian-mono/400.css';
+@import '@fontsource/martian-mono/500.css';
+
+/*
+  PITWALL design tokens. See brand/README.md.
+  Colour carries meaning: cyan = interactive / live, amber = synthetic data ONLY.
+*/
+@theme {
+  --color-graphite: #15171b; /* app background */
+  --color-carbon: #1d2026; /* panels */
+  --color-carbon-hi: #252931; /* raised / hover */
+  --color-rail: #2b3038; /* grid lines, borders */
+  --color-bone: #e7e9ec; /* primary text */
+  --color-steel: #8a93a3; /* secondary text */
+  --color-signal: #2bd9fe; /* interactive accent, real-data indicator */
+  --color-signal-dim: #1a7f95;
+  --color-synthetic: #ffb020; /* synthetic data, and nothing else */
+  --color-alert: #ff5d5d; /* errors */
+
+  --font-sans: 'Barlow Semi Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --font-mono: 'Martian Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  /* Type scale (perfect fourth, 1.333) */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.333rem;
+  --text-xl: 1.777rem;
+  --text-2xl: 2.369rem;
+  --text-3xl: 3.157rem;
+}
+
+@layer base {
+  html {
+    background: var(--color-graphite);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    min-height: 100dvh;
+    /* Subtle engineering grid, as on a pit-wall monitor. */
+    background-image:
+      linear-gradient(to right, rgb(43 48 56 / 0.35) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(43 48 56 / 0.35) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-attachment: fixed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  ::selection {
+    background: var(--color-signal-dim);
+    color: var(--color-bone);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums slashed-zero;
+  letter-spacing: -0.02em;
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" role="img" aria-labelledby="t">
+  <title id="t">PITWALL — F1 Telemetry Lab</title>
+  <g transform="translate(4 4) scale(1.25)">
+    <path d="M9 26.5V9.5A3.5 3.5 0 0 1 12.5 6H17a6 6 0 0 1 0 12h-1.5" fill="none" stroke="#2BD9FE" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="15.5" cy="18" r="2.4" fill="#E7E9EC"/>
+  </g>
+  <text x="46" y="30" fill="#E7E9EC" font-family="'Barlow Semi Condensed', 'Arial Narrow', sans-serif" font-weight="700" font-size="26" letter-spacing="1.5">PITWALL</text>
+  <text x="47" y="43" fill="#8A93A3" font-family="'Barlow Semi Condensed', 'Arial Narrow', sans-serif" font-weight="500" font-size="11" letter-spacing="0.4">F1 Telemetry Lab</text>
+</svg>

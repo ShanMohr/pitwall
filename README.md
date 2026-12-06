@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="brand/logo-horizontal.svg" alt="PITWALL — F1 Telemetry Lab" width="320">
+
 # PITWALL — F1 Telemetry Lab
 
 **Explore real Formula 1 session data: compare drivers, overlay telemetry and see where time is gained or lost.**
@@ -38,9 +40,12 @@ People with their own F1TV account can run PITWALL locally in **F1TV mode** to a
 When no backend is reachable, the web app falls back to a **clearly labelled synthetic
 demo dataset**, which is never presented as real data.
 
-## Quick start (API)
+## Quick start
 
-Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/).
+Requires Python 3.12+, [uv](https://docs.astral.sh/uv/) and Node.js 22+.
+
+**API**
+
 
 ```bash
 cd backend
@@ -53,10 +58,21 @@ PITWALL_DATA_MODE=synthetic uv run uvicorn pitwall.main:create_app --factory --r
 Open <http://localhost:8000/docs> for the interactive API reference. With Docker, run
 `docker compose up --build` instead.
 
+**Web app** (in a second terminal)
+
+```bash
+cd frontend
+npm ci
+npm run dev                                                       # http://localhost:5173
+```
+
+If the API isn't running, the app offers a clearly labelled synthetic demo.
+
 ## Documentation
 
 | | |
 |---|---|
+| [Visual identity](brand/README.md) | Logo, colour meanings, type, voice |
 | [Architecture](docs/ARCHITECTURE.md) | System design, caching, error model, testing |
 | [Data sources & limitations](docs/DATA.md) | Coverage, units, what the data can and cannot show |
 | [API reference](docs/API.md) | Endpoints and response envelope |

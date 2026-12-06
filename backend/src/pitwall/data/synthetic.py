@@ -110,6 +110,7 @@ class SyntheticProvider:
         name = self._session_name(round_number, session_number)
         rng = np.random.default_rng(year * 100 + round_number * 10 + session_number)
         order = rng.permutation(len(DRIVERS))
+        grid = rng.permutation(len(DRIVERS)) + 1  # a valid starting grid: each slot once
         base_lap = pd.Timedelta(seconds=float(rng.uniform(80.0, 95.0)))
 
         rows = []
@@ -152,7 +153,7 @@ class SyntheticProvider:
             elif name in ("Race", "Sprint"):
                 laps = 57 if name == "Race" else 19
                 total = base_lap * laps
-                row["GridPosition"] = float(rng.integers(1, len(DRIVERS) + 1))
+                row["GridPosition"] = float(grid[pos - 1])
                 row["Laps"] = float(laps)
                 row["Status"] = "Finished"
                 row["Time"] = total if pos == 1 else gap * laps / 4
